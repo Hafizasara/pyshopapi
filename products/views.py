@@ -1,9 +1,17 @@
 from rest_framework.decorators import api_view
 from rest_framework.response import Response
 from rest_framework import status
-from django.shortcuts import get_object_or_404
+from django.shortcuts import get_object_or_404, render
 from .models import Product
 from .serializers import ProductSerializer
+
+def shop_page(request):
+    products = Product.objects.all().order_by('id')
+    return render(request, 'products/shop.html', {'products': products})
+
+def product_page(request):
+    products = Product.objects.all()
+    return render(request, 'shop.html', {'products': products})
 
 @api_view(['GET'])
 def product_list(request):

@@ -1,0 +1,31 @@
+{% extends 'base.html' %}
+{% block title %}My Orders - My Shop{% endblock %}
+{% block content %}
+<h1 class="mb-4">My Orders</h1>
+{% if orders %}
+<table class="table table-striped align-middle">
+  <thead>
+    <tr>
+      <th>#</th>
+      <th>Product</th>
+      <th>Qty</th>
+      <th>Total</th>
+      <th>Status</th>
+    </tr>
+  </thead>
+  <tbody>
+  {% for o in orders %}
+    <tr>
+      <td>{{ o.id }}</td>
+      <td>{{ o.product.name }}</td>
+      <td>{{ o.quantity }}</td>
+      <td>${{ o.total_price }}</td>
+      <td>{{ o.status }}</td>
+    </tr>
+  {% endfor %}
+  </tbody>
+</table>
+{% else %}
+  <p><b>You have no orders yet.</b></p>
+{% endif %}
+{% endblock %}

@@ -15,14 +15,23 @@ Including another URLconf
     2. Add a URL to urlpatterns:  path('blog/', include('blog.urls'))
 """
 # pyshopapi/urls.py
+from users.forms import AuthenticationForm, EmailAuthenticationForm  # <-- use the exact class name
 from django.contrib import admin
 from django.urls import path, include
-from .views import home
+from products.views import shop_page
+from orders.views import order_history, place_order_ui
+from django.contrib.auth import views as auth_views
+
 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('api/users/', include('users.urls')),
     path('api/products/', include('products.urls')),
     path('api/orders/', include('orders.urls')),
-    path('', home),
+    path('shop/', shop_page, name='shop'),
+    path('orders/history/', order_history, name='order_history'),
+    path('orders/place/', place_order_ui, name='place_order_ui'),
+    path('accounts/login/', auth_views.LoginView.as_view(authentication_form=EmailAuthenticationForm, template_name='auth/login.html'), name='login'),
+    path('accounts/logout/', auth_views.LogoutView.as_view(), name='logout'),
+    path('', shop_page),
 ]
